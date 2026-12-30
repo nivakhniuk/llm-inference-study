@@ -1,6 +1,3 @@
-# import os
-# os.environ["HF_HUB_OFFLINE"] = "1"   # re-enable after the cache is complete (must come before importing transformers)
-
 import time
 import torch
 from transformers import AutoProcessor, AutoModelForMultimodalLM
@@ -23,7 +20,7 @@ inputs = processor.apply_chat_template(
 
 torch.cuda.synchronize()
 t0 = time.time()
-outputs = model.generate(**inputs, max_new_tokens=128, do_sample=False)
+outputs = model.generate(**inputs, max_new_tokens=1024, do_sample=False)
 torch.cuda.synchronize()
 dt = time.time() - t0
 

@@ -1,0 +1,37 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+venvs/
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# System files
+.DS_Store
+.idea/
+
+# Model weights, caches and temporary downloads
+hf_cache/
+.cache/
+.cache_huggingface/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+pytorch_model*.bin
+*.incomplete
+
+# Raw experiment output and runtime logs
+results/raw/
+logs/
+*.log

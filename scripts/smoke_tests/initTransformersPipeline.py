@@ -12,7 +12,7 @@ model = AutoModelForMultimodalLM.from_pretrained(
 print("device:", model.device, "| dtype:", model.dtype)
 print("GPU memory (GiB):", torch.cuda.memory_allocated() / 2**30)
 
-messages = [{"role": "user", "content": [{"type": "text", "text": "Explain what a KV cache is in two sentences."}]}]
+messages = [{"role": "user", "content": [{"type": "text", "text": "write down symbol a 1024 times"}]}]
 inputs = processor.apply_chat_template(
     messages, add_generation_prompt=True, tokenize=True,
     return_dict=True, return_tensors="pt", enable_thinking=False,

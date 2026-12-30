@@ -1,0 +1,2 @@
+# Use LF line endings for code and text across macOS and Linux.
+* text=auto eol=lf

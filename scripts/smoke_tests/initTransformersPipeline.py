@@ -20,7 +20,7 @@ inputs = processor.apply_chat_template(
 
 torch.cuda.synchronize()
 t0 = time.time()
-outputs = model.generate(**inputs, max_new_tokens=1024, do_sample=False)
+outputs = model.generate(**inputs, max_new_tokens=2048, do_sample=False)
 torch.cuda.synchronize()
 dt = time.time() - t0
 

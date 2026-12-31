@@ -111,3 +111,25 @@ def memory_bytes(data):
 
     return 0
 
+kv_bytes = 0
+recurrent_bytes = 0
+conv_bytes = 0
+
+for layer in cache.layers:
+
+    if hasattr(layer, "keys"):
+        kv_bytes += memory_bytes(layer.keys)
+        kv_bytes += memory_bytes(layer.values)
+
+    if hasattr(layer, "recurrent_states"):
+        recurrent_bytes += memory_bytes(layer.recurrent_states)
+
+    if hasattr(layer, "conv_states"):
+        conv_bytes += memory_bytes(layer.conv_states)
+
+MiB = 2**20
+
+print(f"KV cache:        {kv_bytes / MiB:.4f} MiB")
+print(f"GDN recurrent:   {recurrent_bytes / MiB:.4f} MiB")
+print(f"GDN convolution: {conv_bytes / MiB:.4f} MiB")
+print(f"GDN total:       {(recurrent_bytes + conv_bytes) / MiB:.4f} MiB")

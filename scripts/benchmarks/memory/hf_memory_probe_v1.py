@@ -88,16 +88,48 @@ print(f"{n_new} tokens in {dt:.2f}s = {n_new / dt:.1f} tokens/s")
 
 MiB = 2**20
 
-print("Additional allocated memory at end:",
-      (end_memory_allocated - start_memory_allocated) / MiB)
+print(f"Additional allocated memory at end: {(end_memory_allocated - start_memory_allocated) / MiB} MiB")
 
-print("Peak additional allocated memory:",
-      (end_max_memory_allocated - start_memory_allocated) / MiB)
+print(f"Peak additional allocated memory: {(end_max_memory_allocated - start_memory_allocated) / MiB} MiB")
 
-print("Additional reserved memory at end:",
-      (end_memory_reserved - start_memory_reserved) / MiB)
+print(f"Additional reserved memory at end: {(end_memory_reserved - start_memory_reserved) / MiB} MiB")
 
 
 print(f"Cache related :\n {type(cache)}")
 for i, layer in enumerate(cache.layers):
     print(i, type(layer).__name__)
+
+def memory_bytes(data):
+    if isinstance(data, torch.Tensor):
+        return data.numel() * data.element_size()
+
+    if isinstance(data, dict):
+        return sum(memory_bytes(x) for x in data.values())
+
+    if isinstance(data, (list, tuple)):
+        return sum(memory_bytes(x) for x in data)
+
+    return 0
+
+kv_bytes = 0
+recurrent_bytes = 0
+conv_bytes = 0
+
+for layer in cache.layers:
+
+    if hasattr(layer, "keys"):
+        kv_bytes += memory_bytes(layer.keys)
+        kv_bytes += memory_bytes(layer.values)
+
+    if hasattr(layer, "recurrent_states"):
+        recurrent_bytes += memory_bytes(layer.recurrent_states)
+
+    if hasattr(layer, "conv_states"):
+        conv_bytes += memory_bytes(layer.conv_states)
+
+MiB = 2**20
+
+print(f"KV cache:        {kv_bytes / MiB:.4f} MiB")
+print(f"GDN recurrent:   {recurrent_bytes / MiB:.4f} MiB")
+print(f"GDN convolution: {conv_bytes / MiB:.4f} MiB")
+print(f"GDN total:       {(recurrent_bytes + conv_bytes) / MiB:.4f} MiB")

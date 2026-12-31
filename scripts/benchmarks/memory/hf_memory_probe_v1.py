@@ -2,6 +2,8 @@ import time
 import torch
 from transformers import AutoProcessor, AutoModelForMultimodalLM
 
+MAIN_FOLDER_PATH = "/home-local/work/ivakhniuk/llm-inference-study/"
+
 PROFILE = True
 MODEL = "Qwen/Qwen3.5-4B"
 REVISION = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
@@ -73,7 +75,7 @@ end_summary = torch.cuda.memory_summary()
 print(end_summary)
 
 if PROFILE:
-    torch.cuda.memory._dump_snapshot("results/raw/memory/memory_usage.pickle")
+    torch.cuda.memory._dump_snapshot(f"{MAIN_FOLDER_PATH}/results/raw/memory/memory_usage.pickle")
     torch.cuda.memory._record_memory_history(
         enabled = None
     )
